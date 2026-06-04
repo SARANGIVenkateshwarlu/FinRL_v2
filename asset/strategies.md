@@ -1381,6 +1381,12 @@ Low Sharpe  | DDPG (DRL)  | PPO (DRL)  |
 3. Hierarchical Risk Parity -- institutional-grade
 4. FinRL Multi-Agent Ensemble -- state-of-the-art
 
+
+
+### Six Environments
+ based on representative listings, including NASDAQ-100, DJIA, S&P 500,
+ SSE 50, CSI 300, and HSI, plus one user-defined environment
+
 ---
 
 *End of Document*

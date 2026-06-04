@@ -46,7 +46,7 @@ def create_env(df, stock_dim, initial_amount=1000000):
     env = StockTradingEnv(df=df, **env_kwargs)
     return env, env_kwargs
 
-def train_agent(algo_name, env, total_timesteps=10000, seed=42):
+def train_agent(algo_name, env, total_timesteps=50000, seed=42):
     """Train a single DRL agent."""
     print(f"\n{'='*50}")
     print(f"Training {algo_name.upper()} - {total_timesteps} timesteps")
@@ -80,41 +80,47 @@ def train_agent(algo_name, env, total_timesteps=10000, seed=42):
     return model
 
 if __name__ == "__main__":
-    # Load training data
+    # Load datasets
     print("Loading training data...")
-    train = pd.read_csv('datasets/train_data.csv')
-    train = train.set_index(train.columns[0])
+    train = pd.read_csv('datasets/train_data.csv', index_col=0)
     train.index.names = [""]
-    
+
+    # Validation set is available at datasets/val_data.csv for hyper-parameter tuning
+    # if needed; here we train on the full training set.
+    if os.path.exists('datasets/val_data.csv'):
+        val = pd.read_csv('datasets/val_data.csv', index_col=0)
+        val.index.names = [""]
+        print(f"Validation set: {len(val)} rows ({val.date.nunique()} days)")
+
     stock_dim = len(train.tic.unique())
     print(f"Stocks: {stock_dim}, Tickers: {train.tic.unique().tolist()}")
-    
+
     # Create environment
     env_train, env_kwargs = create_env(train, stock_dim)
     env_train_sb, _ = env_train.get_sb_env()
-    
+
     print(f"State space: {env_kwargs['state_space']}")
     print(f"Action space: {env_kwargs['action_space']}")
-    
+
     # Train all agents
     algorithms = ["ppo", "ddpg", "td3", "a2c", "sac"]
-    timesteps = {"ppo": 10000, "ddpg": 10000, "td3": 10000, "a2c": 10000, "sac": 10000}
-    
+    timesteps = {"ppo": 50000, "ddpg": 50000, "td3": 50000, "a2c": 50000, "sac": 50000}
+
     for algo in algorithms:
         try:
             model = train_agent(algo, env_train_sb, total_timesteps=timesteps[algo], seed=42)
             print(f"  {algo.upper()} training complete!")
         except Exception as e:
             print(f"  {algo.upper()} FAILED: {e}")
-    
+
     # Save env kwargs for backtest
     import json
     with open(f'{TRAINED_MODEL_DIR}/env_kwargs.json', 'w') as f:
         # Convert numpy types to Python types for JSON
-        json_kwargs = {k: (int(v) if isinstance(v, (np.integer, np.int64)) else 
+        json_kwargs = {k: (int(v) if isinstance(v, (np.integer, np.int64)) else
                           float(v) if isinstance(v, (np.floating, np.float64)) else
-                          v.tolist() if isinstance(v, np.ndarray) else v) 
+                          v.tolist() if isinstance(v, np.ndarray) else v)
                       for k, v in env_kwargs.items()}
         json.dump(json_kwargs, f, indent=2)
-    
+
     print("\n=== All training complete! ===")

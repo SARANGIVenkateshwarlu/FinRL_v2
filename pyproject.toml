@@ -1,3 +1,64 @@
+[project]
+name = "finrl"
+version = "0.3.8"
+description = "FinRL: Financial Reinforcement Learning Framework. Version 0.3.5 notes: stable version, code refactoring, more tutorials, clear documentation"
+readme = "README.md"
+requires-python = ">=3.8,<4.0"
+license = {text = "MIT"}
+authors = [
+    {name = "Hongyang Yang, Xiaoyang Liu"}
+]
+classifiers=[
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+]
+keywords=["Reinforcement Learning", "Finance"]
+dependencies = [
+    "alpaca-py>=0.43.4",
+    "alpaca-trade-api>=2.1.0",
+    "ccxt>=1.66.32",
+    "elegantrl",
+    "gputil>=1.4.0",
+    "gymnasium>=1.0.0",
+    "importlib-metadata>=6.0,<=8.5.0",
+    "jqdatasdk>=1.9.8",
+    "lz4>=4.3.3",
+    "matplotlib>=3.7.5",
+    "numpy>=1.17.3",
+    "pandas>=1.1.5",
+    "pandas-market-calendars>=5.2.4",
+    "pre-commit>=3.5.0",
+    "pyfolio-reloaded>=0.9.5",
+    "pytest>=8.3.5",
+    "ray[default,tune]>=2.36.1",
+    "recommonmark>=0.7.1",
+    "scikit-learn>=0.21.0",
+    "scipy>=1.10.1",
+    "selenium>=4.27.1",
+    "setuptools>=65.5.0",
+    "sphinx>=7.1.2",
+    "sphinx-rtd-theme>=3.1.0",
+    "sqlalchemy>=2.0.50",
+    "stable-baselines3[extra]>=2.4.1",
+    "stockstats>=0.4.0",
+    "swig>=4.4.1",
+    "ta-lib>=0.6.4",
+    "tensorboard>=2.14.0",
+    "webdriver-manager>=4.1.1",
+    "wheel>=0.33.6",
+    "wrds>=3.1.2",
+    "yfinance>=0.2.58",
+]
+
 [tool.poetry]
 name = "finrl"
 version = "0.3.8"
@@ -27,7 +88,7 @@ keywords=["Reinforcement Learning", "Finance"]
 github = "https://github.com/finrl/finrl-library"
 
 [tool.poetry.dependencies]
-python = "^3.7"
+python = "^3.8"
 elegantrl = {git="https://github.com/AI4Finance-Foundation/ElegantRL.git#egg=elegantrl"}
 alpaca-trade-api = "^3"
 ccxt = "^3"
@@ -52,6 +113,9 @@ isort = "^5"
 jupyter = "^1"
 mypy = "^1"
 pandas-stubs = "^2"
+
+[tool.uv.sources]
+elegantrl = { git = "https://github.com/AI4Finance-Foundation/ElegantRL.git" }
 
 [build-system]
 requires = ["poetry-core"]

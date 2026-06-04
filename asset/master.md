@@ -151,19 +151,22 @@ Phase 4: Backtesting
 
 ```bash
 # Full pipeline execution
-cd /mnt/agents/output/FinRL/reproduce
+cd /mnt/agents/output/FinRL/ 
 
 # Phase 1: Data generation
 python3 01_download_data.py
-
+uv run reproduce/01_download_data.py
 # Phase 2: Feature engineering
 python3 02_feature_engineering.py
-
+uv run reproduce/02_feature_engineering.py
 # Phase 3: Agent training (longest step)
 python3 03_train_agents.py
-
+uv run reproduce/03_train_agents.py
 # Phase 4: Backtesting
 python3 04_backtest.py
+uv run reproduce/04_backtest.py
+
+Set-Location -Path 'D:\GitHubRepo\FinRL_v2\reproduce'; & uv run 01_download_data.py
 ```
 
 ---
